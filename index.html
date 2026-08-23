@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh‑CN">
+<head>
+<meta charset="UTF‑8">
+<meta name="viewport" content="width=device‑width, initial‑scale=1.0">
+<title>2027届‑硬件测试工程师秋招岗位记录表</title>
+<style>
+*{box‑sizing:border‑box;margin:0;padding:0;font‑family:"Microsoft Yahei",sans‑serif}
+body{padding:16px;background:#f5f7fa;max‑width:1200px;margin:0 auto}
+h1{margin‑bottom:16px;color:#222;font‑size:22px}
+.ops{display:flex;gap:10px;flex‑wrap:wrap;margin‑bottom:16px}
+input,select,button{padding:8px 12px;font‑size:14px;border:1px solid #ccc;border‑radius:6px}
+button{background:#2b7bdd;color:white;border:none;cursor:pointer}
+button:hover{background:#2064b8}
+table{width:100%;border‑collapse:collapse;background:#fff;border‑radius:8px;overflow:hidden}
+th,td{border:1px solid #ddd;padding:10px;text‑align:left;font‑size:14px}
+th{background:#e8f0fb}
+tr.done{background:#e7f8ec}
+tr.reject{background:#ffe9e9}
+@media(max‑width:768px){th,td{padding:6px 4px;font‑size:12px}}
+</style>
+</head>
+<body>
+<h1>📋2027届秋招｜硬件测试工程师岗位投递记录表</h1>
+<div class="ops">
+<input id="kw" placeholder="搜索公司/岗位">
+<select id="filterStatus">
+<option value="">全部状态</option>
+<option value="待投递">待投递</option>
+<option value="已投递">已投递</option>
+<option value="面试中">面试中</option>
+<option value="拒绝">拒绝</option>
+<option value="offer">Offer</option>
+</select>
+<button onclick="renderTable()">筛选刷新</button>
+</div>
+<table>
+<thead>
+<tr>
+<th>公司</th>
+<th>岗位</th>
+<th>地点</th>
+<th>薪资范围</th>
+<th>状态</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody id="tb"></tbody>
+</table>
+<script>
+const jobList=[
+{"company":"示例公司1","job":"硬件测试工程师","place":"江苏徐州","salary":"6‑8k","status":"待投递","note":"秋招正式岗"},
+{"company":"示例公司2","job":"硬件测试工程师","place":"江苏苏州","salary":"6‑8k","status":"待投递","note":"秋招正式岗"},
+{"company":"示例公司3","job":"硬件测试工程师","place":"江苏南京","salary":"6‑8k","status":"待投递","note":"秋招正式岗"},
+{"company":"示例公司4","job":"硬件测试工程师","place":"安徽合肥","salary":"6‑8k","status":"待投递","note":"秋招正式岗"},
+{"company":"示例公司5","job":"硬件测试工程师","place":"江苏无锡","salary":"6‑8k","status":"待投递","note":"秋招正式岗"}
+];
+
+let list=JSON.parse(localStorage.getItem("hw2027job"))||jobList;
+
+function renderTable(){
+  const kw=document.getElementById("kw").value.trim().toLowerCase();
+  const statusSel=document.getElementById("filterStatus").value;
+  let html="";
+  const filter=list.filter(it=>{
+    const matchKw=!kw||(it.company+it.job).toLowerCase().includes(kw);
+    const matchSt=!statusSel||it.status===statusSel;
+    return matchKw&&matchSt;
+  })
+  filter.forEach(item=>{
+    let cls="";
+    if(item.status==="拒绝")cls="reject";
+    if(item.status==="offer"||item.status==="面试中")cls="done";
+    html+=`<tr class="${cls}">
+    <td>${item.company}</td>
+    <td>${item.job}</td>
+    <td>${item.place}</td>
+    <td>${item.salary}</td>
+    <td>${item.status}</td>
+    <td>${item.note}</td>
+    </tr>`
+  })
+  document.getElementById("tb").innerHTML=html;
+}
+renderTable();
+</script>
+</body>
+</html>
